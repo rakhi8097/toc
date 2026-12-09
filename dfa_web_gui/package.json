@@ -1,0 +1,18 @@
+{
+  "name": "dfa-simulator-vtu-1e",
+  "version": "1.0.0",
+  "description": "Responsive web-based DFA Simulator for VTU Theory of Computation Problem 1(e): L = { w | Na(w) mod 5 != 0, w in (a + b)* }",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "dfa",
+    "theory-of-computation",
+    "vtu",
+    "automata",
+    "simulator"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Interactive five-state DFA Simulator for VTU Theory of Computation Problem 1(e): L = { w | Na(w) mod 5 != 0, w in (a+b)* }."
+  />
+  <title>DFA SIMULATOR | Theory of Computation — VTU Problem 1(e)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Responsive Navigation & Title Header -->
+    <header class="top-header">
+      <div class="header-bar">
+        <div class="header-main">
+          <div class="brand-badge" aria-hidden="true">DFA</div>
+          <div class="brand-text">
+            <h1>DFA SIMULATOR</h1>
+            <p class="subtitle">Theory of Computation | VTU Problem 1(e)</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="btn-theme"
+            class="btn-icon"
+            aria-label="Toggle light and dark theme"
+            title="Toggle Light / Dark Mode"
+          >
+            <span id="theme-icon" aria-hidden="true">&#9790;</span>
+            <span id="theme-label">Dark</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-menu"
+            class="btn-icon btn-menu-toggle"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <span aria-hidden="true">&#9776;</span>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-subrow">
+        <nav id="main-nav" class="main-nav" aria-label="Dashboard sections">
+          <a href="#section-simulator" class="nav-link">Simulator</a>
+          <a href="#section-diagram" class="nav-link">DFA Diagram</a>
+          <a href="#section-table" class="nav-link">Transition Table</a>
+          <a href="#section-suite" class="nav-link">Test Suite</a>
+        </nav>
+
+        <div class="language-pill" aria-label="Formal language definition">
+          <span class="lang-label">Language</span>
+          <code class="lang-formula">L = { w | N<sub>a</sub>(w) mod 5 &ne; 0, w &isin; (a + b)* }</code>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- Left Column: Input, Trace & Transition Table -->
+      <section class="column-left">
+        <!-- Input Card -->
+        <article id="section-simulator" class="card">
+          <div class="card-header">
+            <h2>Input String &amp; Controls</h2>
+            <span class="alphabet-tag">&Sigma; = { a, b }</span>
+          </div>
+
+          <form id="sim-form" class="input-form" autocomplete="off">
+            <label for="string-input" class="sr-only">Enter string over {a, b}</label>
+            <div class="input-row">
+              <input
+                id="string-input"
+                type="text"
+                inputmode="text"
+                autocapitalize="none"
+                autocorrect="off"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter string over {a, b} (leave blank for &epsilon;)"
+                aria-describedby="input-hint"
+              />
+              <div class="input-btn-group">
+                <button type="submit" id="btn-simulate" class="btn btn-primary">
+                  Simulate
+                </button>
+                <button type="button" id="btn-clear" class="btn btn-secondary">
+                  Clear
+                </button>
+              </div>
+            </div>
+            <div class="controls-meta">
+              <span id="input-hint" class="hint-text">
+                Starts at <strong>q0</strong>. Accepts if final state is <strong>q1, q2, q3,</strong> or <strong>q4</strong>.
+              </span>
+              <label class="speed-control" for="speed-select">
+                <span>Speed</span>
+                <select id="speed-select">
+                  <option value="500" selected>Normal</option>
+                  <option value="220">Fast</option>
+                  <option value="850">Slow</option>
+                  <option value="0">Instant</option>
+                </select>
+              </label>
+            </div>
+          </form>
+
+          <div class="examples-block">
+            <span class="examples-label">Example Inputs (Tap to Run):</span>
+            <div class="example-buttons" role="group" aria-label="Example input strings">
+              <button type="button" class="chip" data-sample="a">a</button>
+              <button type="button" class="chip" data-sample="aa">aa</button>
+              <button type="button" class="chip" data-sample="aaa">aaa</button>
+              <button type="button" class="chip" data-sample="aaaa">aaaa</button>
+              <button type="button" class="chip" data-sample="aaaaa">aaaaa</button>
+              <button type="button" class="chip" data-sample="aab">aab</button>
+              <button type="button" class="chip" data-sample="aaaab">aaaab</button>
+              <button type="button" class="chip" data-sample="aaaaaa">aaaaaa</button>
+              <button type="button" class="chip" data-sample="bbbb">bbbb</button>
+              <button type="button" class="chip chip-muted" data-sample="">&epsilon; (Empty)</button>
+              <button type="button" class="chip chip-invalid" data-sample="abx">abx</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Simulation Output Card -->
+        <article class="card result-card">
+          <div class="card-header">
+            <h2>Simulation Output</h2>
+            <span id="status-badge" class="status-badge status-idle">READY</span>
+          </div>
+
+          <div class="summary-metrics">
+            <div class="metric-box">
+              <span class="metric-label">Input String</span>
+              <code id="display-input" class="metric-value">&mdash;</code>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Current / Final State</span>
+              <span id="display-state" class="metric-value state-pill">q0</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Verdict</span>
+              <span id="display-verdict" class="metric-value">&mdash;</span>
+            </div>
+          </div>
+
+          <div class="tape-section">
+            <div class="section-subhead">Character-by-Character Tape</div>
+            <div id="char-tape" class="char-tape" aria-live="polite">
+              <span class="empty-placeholder">Enter a string and click Simulate to watch step-by-step processing.</span>
+            </div>
+          </div>
+
+          <div class="trace-section">
+            <div class="section-subhead">State Transition Sequence</div>
+            <div id="transition-trace" class="transition-trace" aria-live="polite">
+              <span class="trace-node active-trace">q0</span>
+            </div>
+          </div>
+
+          <p id="verdict-reason" class="verdict-reason"></p>
+        </article>
+
+        <!-- Transition Table Card -->
+        <article id="section-table" class="card">
+          <div class="card-header">
+            <h2>Transition Table (&delta;)</h2>
+            <span class="table-legend"><code>&rarr;</code> Initial &nbsp;|&nbsp; <code>*</code> Final</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="dfa-table" id="transition-table">
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>a</th>
+                  <th>b</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-state="q0">
+                  <td class="state-col"><span class="marker">&rarr;</span> q0</td>
+                  <td data-cell="q0-a">q1</td>
+                  <td data-cell="q0-b">q0</td>
+                </tr>
+                <tr data-state="q1">
+                  <td class="state-col"><span class="marker marker-accept">*</span> q1</td>
+                  <td data-cell="q1-a">q2</td>
+                  <td data-cell="q1-b">q1</td>
+                </tr>
+                <tr data-state="q2">
+                  <td class="state-col"><span class="marker marker-accept">*</span> q2</td>
+                  <td data-cell="q2-a">q3</td>
+                  <td data-cell="q2-b">q2</td>
+                </tr>
+                <tr data-state="q3">
+                  <td class="state-col"><span class="marker marker-accept">*</span> q3</td>
+                  <td data-cell="q3-a">q4</td>
+                  <td data-cell="q3-b">q3</td>
+                </tr>
+                <tr data-state="q4">
+                  <td class="state-col"><span class="marker marker-accept">*</span> q4</td>
+                  <td data-cell="q4-a">q0</td>
+                  <td data-cell="q4-b">q4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Column: Visual DFA Diagram & Verification Suite -->
+      <section class="column-right">
+        <article id="section-diagram" class="card diagram-card">
+          <div class="card-header">
+            <h2>Visual DFA Diagram</h2>
+            <div class="diagram-legend">
+              <span class="legend-item"><span class="dot dot-active"></span> Active</span>
+              <span class="legend-item"><span class="dot dot-accept"></span> Final (Accept)</span>
+              <span class="legend-item"><span class="dot dot-reject"></span> Rejected</span>
+            </div>
+          </div>
+
+          <div class="svg-container">
+            <svg
+              id="dfa-svg"
+              viewBox="0 0 680 480"
+              role="img"
+              aria-label="Five-state DFA diagram for L = { w | Na(w) mod 5 != 0 }"
+            >
+              <defs>
+                <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="arrow-head-default" />
+                </marker>
+                <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="arrow-head-active" />
+                </marker>
+                <marker id="arrow-start" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="arrow-head-start" />
+                </marker>
+              </defs>
+
+              <g id="dfa-edges"></g>
+              <g id="dfa-nodes"></g>
+            </svg>
+          </div>
+
+          <div class="tuple-grid">
+            <div class="tuple-item">
+              <span class="tuple-key">States (Q)</span>
+              <span class="tuple-val">{ q0, q1, q2, q3, q4 }</span>
+            </div>
+            <div class="tuple-item">
+              <span class="tuple-key">Alphabet (&Sigma;)</span>
+              <span class="tuple-val">{ a, b }</span>
+            </div>
+            <div class="tuple-item">
+              <span class="tuple-key">Initial State</span>
+              <span class="tuple-val">q0</span>
+            </div>
+            <div class="tuple-item">
+              <span class="tuple-key">Final States (F)</span>
+              <span class="tuple-val">{ q1, q2, q3, q4 }</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Verification Suite -->
+        <article id="section-suite" class="card">
+          <div class="card-header">
+            <h2>Verification Test Suite</h2>
+            <button type="button" id="btn-run-suite" class="btn btn-outline">
+              Run All Tests
+            </button>
+          </div>
+          <p id="suite-summary" class="suite-summary">
+            Includes all 17 C simulator cases plus all Phase 5 verification strings (21 total). Click <strong>Run All Tests</strong> to verify.
+          </p>
+          <div id="suite-results" class="suite-results hidden"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>VTU Theory of Computation Mini-Project &mdash; Problem 1(e)</span>
+      <span>Manual 5-State Transition Table DFA (No LEX / FLEX / Regex)</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

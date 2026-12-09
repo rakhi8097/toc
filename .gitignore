@@ -1,0 +1,11 @@
+# Build artifacts, binaries & dependencies
+dfa_web_gui/dist/
+dfa_web_gui/node_modules/
+.vercel/
+*.obj
+*.o
+*.exe
+
+# OS & editor files
+.DS_Store
+Thumbs.db
