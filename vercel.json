@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm --prefix dfa_web_gui run build",
+  "outputDirectory": "dfa_web_gui/dist",
+  "cleanUrls": true
+}
